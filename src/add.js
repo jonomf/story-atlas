@@ -63,7 +63,7 @@ async function removeTitle(id) {
   LIB.books.splice(i, 1);
   try { await idb.del(id); } catch (e) {}
   store.set('pos:' + id, null);
-  if (S.book === id) { loadBook(LIB.books[0].id); renderReader(); showTab(S.tab); }
+  if (S.book === id) { loadBook(defaultId()); renderReader(); showTab(S.tab); }
   openLibrary();
 }
 

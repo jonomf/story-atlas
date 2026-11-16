@@ -348,6 +348,8 @@ svg .tl-cur { fill: var(--mark); }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script>
 const LIB = /*__DATA__*/null;
+const DEFAULT_BOOK = 'empire-strikes-back'; // opens first for new visitors
+const defaultId = () => (LIB.books.find(b => b.id === DEFAULT_BOOK) || LIB.books[0]).id;
 let D, N, E, sceneText = [], allQuotes = [], verified = 0; // the open book
 const TYPES = [['person', 'People'], ['place', 'Places'], ['thing', 'Things'], ['group', 'Groups']];
 const $ = s => document.querySelector(s);
@@ -410,7 +412,7 @@ const quoteOK = (sid, q) => sceneText[sid - 1].includes(q);
 
 /* ---------- Opening a book ---------- */
 function loadBook(id) {
-  D = LIB.books.find(b => b.id === id) || LIB.books[0];
+  D = LIB.books.find(b => b.id === id) || LIB.books.find(b => b.id === defaultId());
   N = D.scenes.length;
   E = Object.fromEntries(D.entities.map(e => [e.id, e]));
   sceneText = D.scenes.map(s => s.paras.join('\n'));
@@ -956,7 +958,7 @@ window.addEventListener('hashchange', () => {
 });
 function start() {
   const fromHash = location.hash.slice(1);
-  loadBook(LIB.books.some(b => b.id === fromHash) ? fromHash : store.get('book', LIB.books[0].id));
+  loadBook(LIB.books.some(b => b.id === fromHash) ? fromHash : store.get('book', defaultId()));
   renderReader();
   showTab(['read', 'graph', 'timeline', 'index', 'log'].includes(S.tab) ? S.tab : 'graph');
 }
