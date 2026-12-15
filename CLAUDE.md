@@ -13,7 +13,8 @@ Renamed from Book Graph (repo `jonomf/story-atlas`, Pages at `jonomf.github.io/s
 
 ## This prototype
 - Static page, no external services. Each book lives in `books/<id>/` (`text.txt` + pre-written extraction in `data.js`); `BOOKS` in `src/build.js` lists them.
-- Two books so far (A Scandal in Bohemia, The Red-Headed League) and one film (The Empire Strikes Back). Hold off on more until asked (token cost).
+- Two public-domain stories (A Scandal in Bohemia, The Red-Headed League), one film (The Empire Strikes Back) and one in-copyright novel for audiobook listening (Under the Dome). Hold off on more until asked (token cost).
+- Copyrighted books (`kind: 'summary'`, e.g. Under the Dome): no text from the book. `text.txt` is Claude's own chapter notes from published summaries, under `# Chapter title` headings matching the book so audiobook listeners can find their place. When a source does not say which chapter an event is in, put it in the later chapter (never early).
 - Films (`book.kind: 'film'`): no screenplay or copyrighted text in the repo. `text.txt` is Claude's own scene notes; facts quote the notes. Sequences are `# Name` headings.
 - Every fact, link, question and name reveal carries a quote that must appear verbatim in its scene. `node src/build.js` enforces this; keep it that way.
 - Spoiler safety lives in the as-of helpers in `src/app.html` (`visible`, `nameAt`, `obsAt`, `relsAt`, `resolve`). Every view must read through them.

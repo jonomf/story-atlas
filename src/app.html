@@ -512,7 +512,7 @@ function renderDock() {
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === S.tab)));
 }
 function renderTicks() {
-  $('#ticks').innerHTML = D.parts.map(pt => `<span style="left:${((pt.start - 1) / (N - 1)) * 100}%">${pt.n}</span>`).join('');
+  $('#ticks').innerHTML = D.parts.length > 10 ? '' : D.parts.map(pt => `<span style="left:${((pt.start - 1) / (N - 1)) * 100}%">${pt.n}</span>`).join('');
 }
 
 /* ---------- Reader ---------- */

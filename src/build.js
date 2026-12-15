@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const BOOKS = ['scandal-in-bohemia', 'red-headed-league', 'empire-strikes-back']; // library order
+const BOOKS = ['scandal-in-bohemia', 'red-headed-league', 'empire-strikes-back', 'under-the-dome']; // library order
 
 const norm = s => s.replace(/--/g, '—').replace(/\s+/g, ' ').trim();
 let failed = false;
