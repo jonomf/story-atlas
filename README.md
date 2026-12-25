@@ -21,6 +21,14 @@ Open the library (tap the title) to add more:
 
 Added titles, keys and settings stay in your browser (IndexedDB and local storage).
 
+## Follow your audiobook (Android)
+
+The **Story Atlas app** (`android/`, not released yet) is this page plus one thing: it follows the audiobook playing in Libby or Audible, as seen by the [Media app](https://github.com/jonomf/media-widget). The book opens by itself and the position keeps up while you listen, a little behind so nothing is spoiled. A book that isn't in the library is added from Wikipedia. Your listening position stays on the phone.
+
+- Move the slider or open another book and following pauses; tap the bar under the title to pick it up again.
+- Wikipedia plots have no chapters, so the place is estimated from how far through the book you are. If the player only gives a chapter number, it asks once how many chapters there are.
+- Places, pictures and added titles are kept in the app, separate from your browser.
+
 ## What it does
 
 - **Library.** Tap the book title to switch stories. Each book keeps its own reading position and pictures, and each has its own link (`#scandal-in-bohemia`, `#red-headed-league`).
@@ -41,6 +49,8 @@ Added titles, keys and settings stay in your browser (IndexedDB and local storag
 | `books/<id>/data.js` | The extraction: scenes, entities, facts, links, questions, name reveals, aliases and merges, each with a quote |
 | `src/app.html` | The app: markup, styles and script. The build inserts the data. |
 | `src/add.js` | Adding titles: Wikipedia and Wikidata scan, your own text, AI analysis and its providers, library views. Inlined into the page by the build. |
+| `src/follow.js` | Following the audiobook: what the Android app calls, finding missing books, the bar under the title |
+| `android/` | The Android app. |
 | `src/build.js` | Splits each text into scenes, checks every quote, and writes `index.html`. The `BOOKS` list sets library order. |
 
 To add a book, create `books/<id>/` with both files and add the id to `BOOKS` in `src/build.js`.

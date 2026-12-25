@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- The page itself, and plot summaries from Wikipedia. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <queries>
+        <!-- The Media app, which knows which audiobook is being read. -->
+        <package android:name="com.jono.audiobookwidget" />
+        <package android:name="com.jono.widgetupdater" />
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Story Atlas"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|density|uiMode"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Lets the Widget Updater find this app and install its new builds. -->
+        <receiver
+            android:name=".UpdateStatusReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.jono.widgets.UPDATABLE" />
+            </intent-filter>
+            <meta-data android:name="com.jono.widgets.repo" android:value="jonomf/story-atlas" />
+            <meta-data android:name="com.jono.widgets.asset" android:value="story-atlas.apk" />
+        </receiver>
+    </application>
+</manifest>

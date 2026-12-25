@@ -1,0 +1,4 @@
+<resources>
+    <color name="paper">#ffeef1f3</color>
+    <bool name="light">true</bool>
+</resources>

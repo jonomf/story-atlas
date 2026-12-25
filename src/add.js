@@ -55,6 +55,7 @@ async function addTitle(b) {
   LIB.books.push(b);
   const saved = await saveTitle(b);
   switchBook(b.id);
+  if (F.linkNext) { store.set('listenbook:' + F.key, b.id); Object.assign(F, { linkNext: false, paused: false, applied: null }); followTick(); }
   return saved;
 }
 async function removeTitle(id) {
@@ -63,6 +64,9 @@ async function removeTitle(id) {
   LIB.books.splice(i, 1);
   try { await idb.del(id); } catch (e) {}
   store.set('pos:' + id, null);
+  if (F.key && store.get('listenbook:' + F.key, null) === id) { // don't add it straight back
+    F.miss = { at: Date.now() }; store.set('listenmiss:' + F.key, F.miss); store.set('listenbook:' + F.key, null);
+  }
   if (S.book === id) { loadBook(defaultId()); renderReader(); showTab(S.tab); }
   openLibrary();
 }
